@@ -126,11 +126,16 @@
           ];
         }
       );
-      devShells = forAllSystems (system: {
+      devShells = forAllSystems (system: let
+        pkgs = nixpkgs.legacyPackages.${system};
+      in {
         default = nixpkgs.legacyPackages.${system}.mkShell {
           packages = [
             self.formatter.${system}
             self.packages.${system}.default
+            pkgs.nixd
+            pkgs.statix
+            pkgs.deadnix
           ];
         };
       });
